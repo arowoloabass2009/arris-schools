@@ -1,0 +1,233 @@
+.kyc-page {
+  min-height: 100vh;
+  background: var(--bg-light);
+  padding-bottom: 60px;
+}
+
+.kyc-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  padding: 60px 0 40px;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.kyc-logo {
+  width: 60px;
+  height: 60px;
+  background: var(--bg-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.kyc-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.kyc-header p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.kyc-progress {
+  background: var(--bg-white);
+  padding: 40px 0;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.progress-step::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 100px;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.progress-step:last-child::after {
+  display: none;
+}
+
+.progress-step.active::after {
+  background: var(--primary);
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border);
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.progress-step.active .step-circle {
+  background: var(--primary);
+  color: var(--text-light);
+  box-shadow: 0 4px 12px rgba(26, 95, 63, 0.3);
+}
+
+.step-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+.progress-step.active .step-label {
+  color: var(--primary);
+}
+
+.kyc-content {
+  padding: 40px 0;
+}
+
+.kyc-card {
+  background: var(--bg-white);
+  border-radius: 16px;
+  padding: 50px;
+  box-shadow: 0 4px 24px var(--shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.form-step {
+  animation: slideIn 0.4s ease-out;
+}
+
+.step-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--border);
+}
+
+.form-actions .btn {
+  min-width: 140px;
+}
+
+.form-actions .btn-primary {
+  margin-left: auto;
+}
+
+.info-box {
+  background: #f0f7f4;
+  border-left: 4px solid var(--primary);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-top: 24px;
+}
+
+.info-box p {
+  color: var(--text-dark);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .kyc-header {
+    padding: 40px 0 30px;
+  }
+  
+  .kyc-header h1 {
+    font-size: 28px;
+  }
+  
+  .progress-steps {
+    gap: 30px;
+  }
+  
+  .progress-step::after {
+    width: 50px;
+  }
+  
+  .step-label {
+    font-size: 12px;
+  }
+  
+  .kyc-card {
+    padding: 30px 20px;
+  }
+  
+  .step-title {
+    font-size: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+  
+  .form-actions .btn-primary {
+    margin-left: 0;
+  }
+}
